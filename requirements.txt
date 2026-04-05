@@ -1,0 +1,25 @@
+# Working triple verified on Python 3.10 + L40S:
+#   - vllm 0.6.3 for TEXT inference
+#   - transformers 4.51.3 for HF-based IMAGE (Gemma3) + VIDEO (Qwen2.5-VL)
+#   - lm-format-enforcer 0.10.11 (overrides vllm 0.6.3's 0.10.6 pin; needed
+#     because lmfe 0.10.6 imports LogitsWarper which transformers >=4.50 removed)
+#
+# IMPORTANT: Install vllm==0.6.3 FIRST (with deps) before this file!
+#   uv pip install vllm==0.6.3
+#   uv pip install -r requirements.txt
+#
+# vllm brings torch==2.4.0, msgspec, ray, xformers, etc. Installing it
+# --no-deps will break the import chain.
+transformers==4.51.3
+tokenizers>=0.21,<0.22
+lm-format-enforcer==0.10.11
+accelerate
+pydantic>=2
+pandas
+pillow
+tqdm
+qwen-vl-utils
+
+# For VideoAnalyzer:
+qwen-vl-utils
+av==13.1.0   # qwen-vl-utils 0.0.14 uses av.AVError, removed in av 14
